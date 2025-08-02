@@ -1,0 +1,293 @@
+:root {
+  /* Neon Color Palette */
+  --neon-pink: #ff2a6d;
+  --neon-blue: #05d9e8;
+  --neon-purple: #d300c5;
+  --neon-green: #00ff9d;
+  --neon-yellow: #f9f002;
+  --neon-orange: #ff8a05;
+  --dark-bg: #0d0221;
+  --darker-bg: #070113;
+  --text-glow: 0 0 10px currentColor;
+  --box-glow: 0 0 15px currentColor;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--dark-bg);
+  color: white;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 2rem;
+  overflow-x: hidden;
+}
+
+/* Cyberpunk Header */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: flicker 5s infinite alternate;
+}
+
+header h1 {
+  font-size: 3.5rem;
+  background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(255, 42, 109, 0.7);
+  letter-spacing: 2px;
+}
+
+header p {
+  color: var(--neon-blue);
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: var(--text-glow);
+}
+
+/* Tournament Flow (Glowing Containers) */
+.tournament-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* Round Titles (Neon Signs) */
+.round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.round-title {
+  color: var(--neon-yellow);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px var(--neon-yellow);
+  position: relative;
+  letter-spacing: 1px;
+}
+
+.round-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Matches (Glowing Orbs) */
+.matches {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.match {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: var(--box-glow);
+  animation: float 3s ease-in-out infinite;
+}
+
+.match:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* Different Round Colors */
+.prelim1 { background: var(--neon-pink); animation-delay: 0.1s; }
+.prelim2 { background: var(--neon-blue); animation-delay: 0.2s; }
+.prelim3 { background: var(--neon-purple); animation-delay: 0.3s; }
+.quarter { background: var(--neon-orange); width: 120px; height: 120px; }
+.semi { background: var(--neon-green); width: 140px; height: 140px; }
+.final { 
+  background: var(--neon-yellow); 
+  width: 160px; 
+  height: 160px;
+  color: red; 
+  font-size: 1.5rem;
+  animation: pulse-gold 2s infinite;
+}
+
+/* Connector Lines (Glowing) */
+.connectors {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  height: 50px;
+  position: relative;
+}
+
+.connector {
+  width: 2px;
+  height: 40px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+  position: relative;
+  opacity: 0.7;
+}
+
+.connector::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid var(--neon-blue);
+  filter: drop-shadow(0 0 5px var(--neon-blue));
+}
+
+/* Different Connector Heights */
+.prelim-connectors .connector { height: 30px; }
+.quarter-connectors .connector { height: 50px; background: var(--neon-orange); }
+.semi-connectors .connector { height: 60px; background: var(--neon-green); }
+.final-connectors .connector { height: 70px; background: var(--neon-yellow); }
+
+/* Animate Button (Cyberpunk Style) */
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+#animate-btn {
+  padding: 1rem 2.5rem;
+  background: transparent;
+  color: var(--neon-blue);
+  border: 2px solid var(--neon-blue);
+  border-radius: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+#animate-btn:hover {
+  background: var(--neon-blue);
+  color: var(--dark-bg);
+  box-shadow: 0 0 20px var(--neon-blue);
+}
+
+#animate-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(5, 217, 232, 0.4), transparent);
+  transition: 0.5s;
+}
+
+#animate-btn:hover::before {
+  left: 100%;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 15px var(--neon-yellow); }
+  50% { box-shadow: 0 0 30px var(--neon-yellow); }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 
+      0 0 5px var(--neon-pink),
+      0 0 10px var(--neon-blue);
+  }
+  20%, 24%, 55% { text-shadow: none; }
+}
+
+/* Highlight Animation */
+.highlight {
+  animation: neon-pulse 1.5s infinite;
+}
+
+@keyframes neon-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px currentColor; }
+  50% { transform: scale(1.1); box-shadow: 0 0 30px currentColor; }
+  100% { transform: scale(1); box-shadow: 0 0 10px currentColor; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  header h1 { font-size: 2.5rem; }
+  .matches { gap: 1rem; }
+  .match { width: 80px; height: 80px; font-size: 0.9rem; }
+  .quarter { width: 90px; height: 90px; }
+  .semi { width: 100px; height: 100px; }
+  .final { width: 120px; height: 120px; }
+}
+/* Winner Selection */
+.winner {
+    box-shadow: 0 0 30px currentColor !important;
+    transform: scale(1.1);
+    border: 2px solid white;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: confetti-fall linear;
+    z-index: 1000;
+}
+
+@keyframes confetti-fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Neon Pop Animation */
+@keyframes neon-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); box-shadow: 0 0 30px currentColor; }
+    100% { transform: scale(1); }
+}
